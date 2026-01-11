@@ -1,0 +1,185 @@
+/* ===============================
+   RESET & BASE
+================================ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #0b3d91;
+    --accent-color: #00d4ff;
+    --bg-color: #0c1436;
+    --section-bg: rgba(10, 30, 60, 0.9);
+    --text-main: #e0e6ff;
+    --text-muted: #aab2ff;
+    --radius: 18px;
+    --shadow: 0 6px 25px rgba(0, 212, 255, 0.25);
+}
+
+/* ===============================
+   BODY + ANIMOWANE TŁO
+================================ */
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-main);
+    background: linear-gradient(-60deg, #0c1436, #0b3d91, #003366, #0c1436);
+    background-size: 300% 300%;
+    animation: bgFlow 40s ease infinite;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+@keyframes bgFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===============================
+   TYPOGRAFIA
+================================ */
+h1,h2,h3 {
+    font-weight: 800;
+    background: linear-gradient(130deg, var(--accent-color), var(--primary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h1 { font-size: clamp(3rem, 5vw, 5rem); margin-bottom: 0.5rem; }
+h2 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+}
+
+/* ===============================
+   HEADER / HERO
+================================ */
+header.header-main {
+    min-height: 70vh;
+    padding: 80px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+    background: rgba(0, 0, 30, 0.45);
+    backdrop-filter: blur(6px);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* ===============================
+   NAVIGATION / BUTTONS
+================================ */
+nav.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: center;
+}
+
+.button {
+    padding: 14px 38px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent-color);
+    box-shadow: 0 0 30px rgba(0,212,255,0.35);
+    transition: all 0.4s ease;
+}
+
+.button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 55px rgba(0,212,255,0.6);
+}
+
+/* ===============================
+   MAIN / SECTIONS
+================================ */
+main {
+    max-width: 1200px;
+    margin: auto;
+}
+
+section {
+    padding: 70px 24px;
+    margin: 40px 0;
+    background: var(--section-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.6s ease, box-shadow 0.6s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s forwards;
+}
+
+section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0,212,255,0.25);
+}
+
+/* ===============================
+   FIGURES / IMAGES
+================================ */
+figure {
+    margin: 20px 0;
+    text-align: center;
+}
+
+figure img {
+    width: 100%;
+    max-width: 800px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.7s ease, box-shadow 0.7s ease;
+}
+
+figure:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(0,212,255,0.35);
+}
+
+figcaption {
+    margin-top: 10px;
+    font-style: italic;
+    color: var(--text-muted);
+}
+
+/* ===============================
+   FOOTER
+================================ */
+footer.footer {
+    padding: 50px 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ===============================
+   ANIMACJE
+================================ */
+@keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+    header.header-main { min-height: 60vh; padding: 60px 15px; }
+    section { padding: 50px 15px; }
+    h1 { font-size: clamp(2.5rem, 6vw, 3.5rem); }
+    h2 { font-size: 1.8rem; }
+    p { font-size: 1rem; }
+}
